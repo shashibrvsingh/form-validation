@@ -19,7 +19,8 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-    <!-- ✅ Add it here -->
+
+    <!-- Sonatype repo configuration -->
     <distributionManagement>
         <snapshotRepository>
             <id>ossrh</id>
@@ -41,6 +42,7 @@
         </dependency>
     </dependencies>
 
+    <!-- License -->
     <licenses>
         <license>
             <name>Apache License, Version 2.0</name>
@@ -49,6 +51,7 @@
         </license>
     </licenses>
 
+    <!-- Developer -->
     <developers>
         <developer>
             <id>shashibrvsingh</id>
@@ -57,9 +60,10 @@
         </developer>
     </developers>
 
+    <!-- Source Control -->
     <scm>
         <connection>scm:git:https://github.com/shashibrvsingh/form-validator.git</connection>
-        <developerConnection>scm:git:ssh://github.com:shashibrvsingh/form-validator.git</developerConnection>
+        <developerConnection>scm:git:git@github.com:shashibrvsingh/form-validator.git</developerConnection>
         <url>https://github.com/shashibrvsingh/form-validator</url>
     </scm>
 
@@ -95,6 +99,10 @@
                         <goals>
                             <goal>sign</goal>
                         </goals>
+                        <configuration>
+                            <!-- Passphrase picked from settings.xml -->
+<!--                            <gpgPassphrase>${gpg.passphrase}</gpgPassphrase>-->
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
@@ -111,7 +119,6 @@
                     <autoReleaseAfterClose>true</autoReleaseAfterClose>
                 </configuration>
             </plugin>
-
 
             <!-- Attach sources -->
             <plugin>
@@ -144,7 +151,5 @@
             </plugin>
 
         </plugins>
-
-
     </build>
 </project>
